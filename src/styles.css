@@ -1,0 +1,493 @@
+body, html{
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+@font-face {
+    font-family: Kalam;
+    src: url(./assets/font/comic-sans-ms-font-family/comici.ttf);
+}
+
+@font-face {
+	font-family: Poppins-Medium;
+	src: url(./assets/font/Poppins/Poppins-Medium.ttf);
+}
+
+@font-face {
+	font-family: Poppins-SemiBold;
+	src: url(./assets/font/Poppins/Poppins-SemiBold.ttf);
+}
+
+input,
+label,
+select,
+button,
+textarea
+{
+	margin:0;
+	border:0;
+	padding:0;
+	display:inline-block;
+	vertical-align:middle;
+	white-space:normal;
+	background:none;
+	line-height:1;
+	
+	/* Browsers have different default form fonts */
+	font-size:13px;
+	font-family:Arial;
+}
+
+/* Remove the stupid outer glow in Webkit */
+input:focus
+{
+	outline:0;
+}
+
+/* Box Sizing Reset
+-----------------------------------------------*/
+
+/* All of our custom controls should be what we expect them to be */
+input,
+textarea
+{
+	-webkit-box-sizing:content-box;
+	-moz-box-sizing:content-box;
+	box-sizing:content-box;
+}
+
+/* These elements are usually rendered a certain way by the browser */
+button,
+input[type=reset],
+input[type=button],
+input[type=submit],
+input[type=checkbox],
+input[type=radio],
+select
+{
+	-webkit-box-sizing:border-box;
+	-moz-box-sizing:border-box;
+	box-sizing:border-box;
+}
+
+/* Button Controls
+-----------------------------------------------*/
+
+input[type=checkbox],
+input[type=radio]
+{
+	width:13px;
+	height:13px;
+}
+
+/* Turn off the recent search for webkit. It adds about 15px padding on the left */
+::-webkit-search-decoration
+{
+	display:none;
+}
+
+/* Buttons
+-----------------------------------------------*/
+
+button,
+input[type="reset"],
+input[type="button"],
+input[type="submit"]
+{
+	/* Fix IE7 display bug */
+	overflow:visible;
+	width:auto;
+}
+
+/* IE8 and FF freak out if this rule is within another selector */
+::-webkit-file-upload-button
+{	
+	padding:0;
+	border:0;
+	background:none;
+}
+
+/* Textarea
+-----------------------------------------------*/
+
+textarea 
+{
+	/* Move the label to the top */
+	vertical-align:top;
+	
+	/* Turn off scroll bars in IE unless needed */
+	overflow:auto;
+}
+
+
+select[multiple] 
+{
+	/* Move the label to the top */
+	vertical-align:top;
+}
+
+.container{
+    height: 100%;
+    background-image: url(assets/images/homeBgImage.jpg);
+    background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+	overflow: hidden
+}
+
+.location{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+	z-index: 2;
+	position: relative;
+}
+
+#userInput{
+	font-family: Kalam;
+    border: none;
+    height: 40px;
+    width: 300px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    text-align: center;
+    background-color: white;
+	border-radius: 20px;
+}
+
+#userInput:focus {
+    border: 1px solid grey;
+}
+
+.input-wrapper{
+	position: relative;
+	display: inline-block;
+}
+
+.icon, .newIcon{
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 25px;
+	height: 25px;
+}
+
+.icon.left{
+	left: 10px;
+}
+
+.icon.right{
+	right: 10px;
+}
+
+.icon.right > svg{
+	cursor: pointer;
+}
+
+.icon.right > svg:hover{
+	fill: cornflowerblue;
+}
+
+.location > svg{
+	height: 80px;
+	width: 100px;
+	fill: cornflowerblue;
+	margin-bottom: 20px;
+}
+
+.blurred-background, .inside-container {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	filter: blur(5px);
+	z-index: 1;
+	background-image: url(assets/images/rainy-Picsart-AiImageEnhancer.jpg);
+	background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+	display: none;
+}
+
+
+.weatherContainer{
+	background-image: url(assets/images/rainy-Picsart-AiImageEnhancer.jpg);
+	background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+	position: relative;
+    z-index: 2;
+	top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 10rem);
+    height: calc(100% - 10rem);
+	border: 14px solid grey;
+	border-radius: 15px;
+	display: none;
+}
+
+.left-weather{
+	background-image: url(assets/images/rainy-Picsart-AiImageEnhancer.jpg);
+	background-position: center;
+    background-attachment: fixed;
+    background-size: cover;
+	position: relative;
+    z-index: 3;
+	top: 50%;
+    left: 50.35%;
+    transform: translate(-64.6%, -50%);
+	width: 78%;
+	height: 100%;
+	display: none;
+	border-radius: 3px;
+	color: white;
+}
+
+.leftContainer{
+	display: flex;
+	flex-direction: column;
+	gap: 300px;
+	border-right: 1px solid white;
+}
+
+.date{
+	font-size: 25px;
+	color: rgb(239, 215, 215);
+	position: relative;
+	z-index: 0;
+	text-align: right;
+	padding: 25px;
+	font-family: Poppins-Medium;
+}
+
+.weatherCondition > p{
+	margin-bottom: 10px;
+	font-family: Poppins-Medium;
+	font-weight: 300;
+	font-size: 5rem;
+	color: rgba(255, 255, 255, 0.6);
+	text-align: right;
+	margin-right: 20px;
+	letter-spacing: 1px;
+	text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.weatherChart{
+	border-top: 2px solid grey;
+	padding-top: 10px;
+	display: flex;
+	justify-content: space-around;
+}
+
+.cloudyWeather, .rainyWeather, .snowyWeather, .sunnyWeather, .foggyWeather{
+	width: 35px;
+	height: 45px;
+	fill: white;
+}
+
+.timelyWeather{
+	background: rgba(32, 32, 32, 0.3);
+	backdrop-filter: blur(8px); 
+	-webkit-backdrop-filter: blur(8px);
+	border-radius: 10px;
+	width: 75px;
+	text-align: center;
+}
+
+
+.timelyWeather:hover {
+  background: rgba(32, 32, 32, 0.5);
+}
+
+.timelyWeather > div{
+	margin-left: 13px;
+	text-align: center;
+	width: 50px;
+	height: 50px;
+	background: rgba(32, 32, 32, 0.4);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	border-radius: 10px;
+	transition: background 0.3s ease;
+}
+
+.timelyWeather > p{
+	font-family: Poppins-Medium;
+}
+
+.timelyWeather > p:nth-child(3){
+	font-family: Poppins-SemiBold;
+}
+
+.right-weather{
+	position: relative;
+	z-index: 2;
+	color: white;
+	font-size: 2rem;
+	padding: 2rem;
+	left: 79%;
+	bottom: 101%;
+}
+
+.weatherPlace{
+	background: rgba(65, 63, 63, 0.4);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: 12px;
+	padding: 0.6rem 1.2rem;
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	color: white;
+	font-family: Poppins-Medium;
+	font-weight: 500;
+	font-size: 1rem;
+	width: 250px;
+	padding-left: 32px;
+}
+
+.loc{
+	fill: white;
+	left: 38px;
+	top: 50px;
+}
+
+.temp > svg:first-child{
+	fill: white;
+	position: relative;
+	bottom: 378px;
+	left: 268px;
+	cursor: pointer;
+}
+
+.temp > svg:nth-child(2){
+	fill: white;
+	position: relative;
+	bottom: 378px;
+	left: 268px;
+	cursor: pointer;
+	display: none;
+}
+
+.temperature{
+	margin: 0;
+	font-size: 4rem;
+	position: relative;
+	top: 15px;
+	left: 53px;
+	font-family: Poppins-Medium;
+}
+
+.wind{
+	display: flex;
+	position: relative;
+	top: 3px;
+	left: 70px;
+	font-size: 22px;
+	color: darkgrey;
+}
+
+.wind > svg{
+	height: 25px;
+	width: 25px;
+	fill: darkgray;
+	position: relative;
+	top: 22px;
+	right: 10px;
+}
+
+.border{
+	position: relative;
+	bottom: 40px;
+	right: 15px;
+	width: 18.5%;
+	height: 3px;
+	background-color: rgb(122, 121, 121);
+	opacity: 0.5;
+}
+
+.nextDayForecast > p{
+	position: relative;
+	bottom: 50px;
+	left: 0px;
+	font-family: Poppins-Medium;
+	font-size: 24px;
+}
+
+.dayWiseTemp{
+	display: flex;
+	flex-direction: column;
+	font-size: 15px;
+	position: relative;
+	bottom: 60px;
+	right: 20px;
+}
+
+.weatherCard{
+	display: flex;
+	gap: 20px;
+	font-family: Poppins-Medium;
+}
+
+.rightWeatherIcons{
+	position: relative;
+	top: 20px;
+	background-color: rgba(32, 32, 32, 0.3); /* subtle dark transparent */
+	border-radius: 12px;
+	padding: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px; 
+	height: 38px;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+	backdrop-filter: blur(4px);
+}
+
+.weatherCard > div:nth-child(3){
+	position: relative;
+	right: 20px;
+}
+
+.verticalBorder{
+	position: relative;
+	top : 5px;
+	left: 205px;
+	height: 50px;
+	width: 4px;
+	background-color: rgb(59, 47, 47);
+	opacity: 0.5;
+}
+
+.dayWiseTemp > div:first-child > div:nth-child(4){
+	position: relative;
+	left: 20px;
+}
+
+.dayWiseTemp > div:nth-child(2) > div:nth-child(4) {
+	position: relative;
+	left: 17px;
+}
+
+.dayWiseTemp > div:nth-child(3) > div:nth-child(4) {
+	position: relative;
+	right: 6px;
+}
+
+.dayWiseTemp > div:nth-child(4) > div:nth-child(4) {
+	position: relative;
+	left: 15px;
+}
+
+.dayWiseTemp > div:nth-child(5) > div:nth-child(4) {
+	position: relative;
+	left: 37px;
+}
+
+.weatherCard > div:nth-child(3) > p:nth-child(2){
+	color: rgb(216, 207, 207);
+}
