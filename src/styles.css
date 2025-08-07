@@ -147,6 +147,27 @@ select[multiple]
 	position: relative;
 }
 
+.errorMessage{
+	font-family: Poppins-Medium;
+	margin-top: 30px;
+	font-size: 1.5rem;
+}
+
+.loading-component {
+	display: none;
+	margin-top: 20px;
+	width: 120px;
+	height: 20px;
+	border-radius: 20px;
+	background:
+	radial-gradient(farthest-side,orange 94%,#0000) left/20px 20px no-repeat
+	lightblue;
+	animation: l2 1s infinite linear;
+	}
+	@keyframes l2 {
+		50% {background-position:right }
+}
+
 #userInput{
 	font-family: Kalam;
     border: none;
@@ -173,6 +194,10 @@ select[multiple]
 	transform: translateY(-50%);
 	width: 25px;
 	height: 25px;
+}
+
+.newIcon{
+	top: 0%;
 }
 
 .icon.left{
@@ -211,10 +236,12 @@ select[multiple]
     background-attachment: fixed;
     background-size: cover;
 	display: none;
+	flex: 1;
 }
 
 
 .weatherContainer{
+	display: flex;
 	background-image: url(assets/images/rainy-Picsart-AiImageEnhancer.jpg);
 	background-position: center;
     background-attachment: fixed;
@@ -236,16 +263,12 @@ select[multiple]
 	background-position: center;
     background-attachment: fixed;
     background-size: cover;
-	position: relative;
     z-index: 3;
-	top: 50%;
-    left: 50.35%;
-    transform: translate(-64.6%, -50%);
-	width: 78%;
-	height: 100%;
 	display: none;
 	border-radius: 3px;
 	color: white;
+	display: block;
+	flex: 4;
 }
 
 .leftContainer{
@@ -325,13 +348,11 @@ select[multiple]
 }
 
 .right-weather{
-	position: relative;
 	z-index: 2;
 	color: white;
 	font-size: 2rem;
-	padding: 2rem;
-	left: 79%;
-	bottom: 101%;
+	padding: 1.5rem;
+	flex: 1;
 }
 
 .weatherPlace{
@@ -347,28 +368,30 @@ select[multiple]
 	font-weight: 500;
 	font-size: 1rem;
 	width: 250px;
-	padding-left: 32px;
+	padding-left: 42px;
+	margin-left: 20px;
+	
 }
 
 .loc{
 	fill: white;
-	left: 38px;
-	top: 50px;
+	top: 43px;
+	margin-left: 26px;
 }
 
 .temp > svg:first-child{
 	fill: white;
 	position: relative;
-	bottom: 378px;
-	left: 268px;
+	top: 43px;
+	left: 298px;
 	cursor: pointer;
 }
 
 .temp > svg:nth-child(2){
 	fill: white;
 	position: relative;
-	bottom: 378px;
-	left: 268px;
+	top: 43px;
+	left: 298px;
 	cursor: pointer;
 	display: none;
 }
@@ -376,17 +399,14 @@ select[multiple]
 .temperature{
 	margin: 0;
 	font-size: 4rem;
-	position: relative;
-	top: 15px;
-	left: 53px;
 	font-family: Poppins-Medium;
+	display: flex;
+	justify-content: center;
 }
 
 .wind{
 	display: flex;
-	position: relative;
-	top: 3px;
-	left: 70px;
+	justify-content: center;
 	font-size: 22px;
 	color: darkgrey;
 }
@@ -404,38 +424,42 @@ select[multiple]
 	position: relative;
 	bottom: 40px;
 	right: 15px;
-	width: 18.5%;
 	height: 3px;
 	background-color: rgb(122, 121, 121);
 	opacity: 0.5;
 }
 
+.nextDayForecast{
+	width: 100%;
+}
+
 .nextDayForecast > p{
-	position: relative;
-	bottom: 50px;
-	left: 0px;
+	display: flex;
+	justify-content: center;
 	font-family: Poppins-Medium;
 	font-size: 24px;
+	margin-top: 0px;
 }
 
 .dayWiseTemp{
 	display: flex;
 	flex-direction: column;
 	font-size: 15px;
-	position: relative;
-	bottom: 60px;
-	right: 20px;
 }
 
 .weatherCard{
 	display: flex;
+	flex: 1;
+	justify-content: flex-start;
 	gap: 20px;
 	font-family: Poppins-Medium;
 }
 
+.date-weather {
+	flex: 3;
+}
+
 .rightWeatherIcons{
-	position: relative;
-	top: 20px;
 	background-color: rgba(32, 32, 32, 0.3); /* subtle dark transparent */
 	border-radius: 12px;
 	padding: 10px;
@@ -446,11 +470,7 @@ select[multiple]
 	height: 38px;
 	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 	backdrop-filter: blur(4px);
-}
-
-.weatherCard > div:nth-child(3){
-	position: relative;
-	right: 20px;
+	align-self: center;
 }
 
 .verticalBorder{
@@ -461,33 +481,4 @@ select[multiple]
 	width: 4px;
 	background-color: rgb(59, 47, 47);
 	opacity: 0.5;
-}
-
-.dayWiseTemp > div:first-child > div:nth-child(4){
-	position: relative;
-	left: 20px;
-}
-
-.dayWiseTemp > div:nth-child(2) > div:nth-child(4) {
-	position: relative;
-	left: 17px;
-}
-
-.dayWiseTemp > div:nth-child(3) > div:nth-child(4) {
-	position: relative;
-	right: 6px;
-}
-
-.dayWiseTemp > div:nth-child(4) > div:nth-child(4) {
-	position: relative;
-	left: 15px;
-}
-
-.dayWiseTemp > div:nth-child(5) > div:nth-child(4) {
-	position: relative;
-	left: 37px;
-}
-
-.weatherCard > div:nth-child(3) > p:nth-child(2){
-	color: rgb(216, 207, 207);
 }

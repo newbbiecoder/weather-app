@@ -1,10 +1,15 @@
 import "./styles.css"
+import sunny from "./assets/images/sunny.jpg";
+import cloudy from "./assets/images/cloudy.jpg";
+import snow from "./assets/images/snow.jpg";
+import clearNight from "./assets/images/clear-night.jpg";
 
-const container = document.querySelector('.container');
 const searchIcon = document.querySelector('.icon.right > svg');
 const errorMessage = document.querySelector('.errorMessage');
 const locationUserInput = document.querySelector('.location');
 const weatherIcons = document.querySelector('.weatherIcons');
+
+const loadingComponent = document.querySelector('.loading-component');
 
 weatherIcons.style.display = "none";
 
@@ -12,22 +17,72 @@ searchIcon.addEventListener('click', () => {
     async function showWeather(){
 
         try{
+            loadingComponent.style.display = "block";
             const userInput = document.getElementById('userInput').value.trim();
             const response = await fetch(`https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${userInput}?unitGroup=us&key=9MPX2R43QWRTC4NMH2D2Q5AGZ&contentType=json`);
             const weather = await response.json();
             console.log(weather);
             locationUserInput.remove();
             rainyWeather(weather)
+            changeWeatherImage(weather);
 
         }catch(error){
-            console.log(error)
-            locationUserInput.remove();
-            errorMessage.innerHTML = "Failed to fetch."
+            console.log(error);
+            loadingComponent.style.display = "none";
+            errorMessage.innerHTML = "Failed to Fetch. Please enter a different location";
         }
         
     }
     showWeather();
 })
+
+function changeWeatherImage(weather){
+    const weatherCondition = weather.currentConditions.icon;
+
+    const insideContainer = document.querySelector('.inside-container');
+    const blurredBackground = document.querySelector('.blurred-background');
+    const weatherContainer = document.querySelector('.weatherContainer');
+    const leftWeather = document.querySelector('.left-weather');
+
+    if(weatherCondition == "clear-day"){
+        insideContainer.style.backgroundImage = `url(`+sunny+`)`;
+        blurredBackground.style.backgroundImage = `url(`+sunny+`)`;
+        weatherContainer.style.backgroundImage = `url(`+sunny+`)`;
+        leftWeather.style.backgroundImage = `url(`+sunny+`)`;
+    }
+
+    else if(weatherCondition == "clear-night"){
+        insideContainer.style.backgroundImage = `url(`+clearNight+`)`;
+        blurredBackground.style.backgroundImage = `url(`+clearNight+`)`;
+        weatherContainer.style.backgroundImage = `url(`+clearNight+`)`;
+        leftWeather.style.backgroundImage = `url(`+clearNight+`)`;
+    }
+
+    else if(weatherCondition == "cloudy" || weatherCondition == "partly-cloudy-night" || weatherCondition == "partly-cloudy-day"){
+        insideContainer.style.backgroundImage = `url(`+cloudy+`)`;
+        blurredBackground.style.backgroundImage = `url(`+cloudy+`)`;
+        weatherContainer.style.backgroundImage = `url(`+cloudy+`)`;
+        leftWeather.style.backgroundImage = `url(`+cloudy+`)`;
+
+        const windIcon = document.querySelector('.wind > svg');
+        const windText = document.querySelector('.wind > p');
+
+        windIcon.style.fill = "#f7d4d4";
+        windText.style.color = "#f7d4d4";
+    }
+    else if(weatherCondition == "snow"){
+        insideContainer.style.backgroundImage = `url(`+snow+`)`;
+        blurredBackground.style.backgroundImage = `url(`+snow+`)`;
+        weatherContainer.style.backgroundImage = `url(`+snow+`)`;
+        leftWeather.style.backgroundImage = `url(`+snow+`)`;
+
+        const windIcon = document.querySelector('.wind > svg');
+        const windText = document.querySelector('.wind > p');
+        windIcon.style.fill = "#fce4e4";
+        windText.style.color = "#fce4e4";
+    }
+}
+
 
 function rainyWeather(weather){
     // debugger
@@ -36,8 +91,8 @@ function rainyWeather(weather){
 
     const weatherContainer = document.querySelector(".weatherContainer");
     const blurredBackground = document.querySelector(".blurred-background");
-
-    weatherContainer.style.display = "block";
+    
+    weatherContainer.style.display = "flex";
     blurredBackground.style.display = "block";
 
     const insideContainer = document.querySelector(".inside-container");
@@ -150,7 +205,10 @@ function makeWeatherChart(weather, hour){
                 weatherIcon.appendChild(cloneCloudyWeather);
             }
 
-            timelyTemp.textContent = `${weather.days[0].hours[num].temp}F`;
+            let fahrenheitTemp = weather.days[0].hours[num].temp;
+
+            timelyTemp.textContent = `${fahrenheitTemp}°F`;
+
         }
         
         if(dayChange){
@@ -186,7 +244,7 @@ function makeWeatherChart(weather, hour){
                 weatherIcon.appendChild(cloneCloudyWeather);
             }
 
-            timelyTemp.textContent = `${weather.days[1].hours[num].temp}F`;
+            timelyTemp.textContent = `${weather.days[1].hours[num].temp}°F`;
         }
 
         num++
@@ -202,7 +260,6 @@ function rightWeather(weather){
     const weatherPlace = document.querySelector('.weatherPlace');
     const temperature = document.querySelector('.temperature');
     const wind = document.querySelector('.wind > p');
-    const nextDayForecast = document.querySelector('.nextDayForecast');
 
     weatherPlace.textContent = weather.resolvedAddress;
     
@@ -231,12 +288,7 @@ function rightWeather(weather){
         const date = document.createElement('p');
         const weatherCondition = document.createElement('p');
 
-        const border = document.querySelector('.border');
-        const cloneBorder = border.cloneNode(true);
-        cloneBorder.classList.remove('border');
-        cloneBorder.classList.add('verticalBorder');
-        weatherCard.appendChild(cloneBorder);
-
+        dateAndWeatherContainer.classList.add('date-weather')
         dateAndWeatherContainer.appendChild(date);
         dateAndWeatherContainer.appendChild(weatherCondition);
         weatherCard.appendChild(dateAndWeatherContainer);
@@ -264,8 +316,8 @@ function rightWeather(weather){
 
         weatherCondition.textContent = weather.days[i].conditions;
 
-        minTemp.textContent = weather.days[i].tempmin;
-        maxTemp.textContent = weather.days[i].tempmax;
+        minTemp.textContent = `${weather.days[i].tempmin}`;
+        maxTemp.textContent = `${weather.days[i].tempmax}`;
 
         const cloudyWeather = document.querySelector('.cloudyWeather');
         const rainyWeather = document.querySelector('.rainyWeather');
@@ -306,3 +358,69 @@ function rightWeather(weather){
     }
 
 }
+
+function changeTemp(){
+    const fahrenheitTempButton = document.querySelector('.temp > svg:first-child');
+    const celciusTempButton = document.querySelector('.temp > svg:nth-child(2)');
+
+    fahrenheitTempButton.addEventListener('click', () => {
+        console.log("HI");
+        const selectTimelyTemp = document.querySelectorAll('.timelyWeather > p:nth-child(3)');
+        selectTimelyTemp.forEach((temp) => {
+            const roundedCelciusTemp = ((temp.textContent.split("°")[0] - 32) / (9/5)).toFixed(1);
+            temp.textContent = `${roundedCelciusTemp}°C`;
+        })
+
+        const currentFahrenheitTemp = document.querySelector('.temperature').textContent.split("°")[0];
+        
+        console.log(currentFahrenheitTemp)
+
+        const currentCelciusTemp = (currentFahrenheitTemp - 32) / (9/5);
+        const roundedCurrentCelciusTemp = currentCelciusTemp.toFixed(1);
+        document.querySelector('.temperature').textContent = `${roundedCurrentCelciusTemp}°C`;   
+
+
+        const minTemp = document.querySelectorAll('.weatherCard > div:nth-child(3) > p:first-child');
+        const maxTemp = document.querySelectorAll('.weatherCard > div:nth-child(3) > p:nth-child(2)');
+
+        minTemp.forEach((temp) => {
+            temp.textContent = ((temp.textContent - 32) / (9/5)).toFixed(1);
+        })
+        maxTemp.forEach((temp) => {
+            temp.textContent = ((temp.textContent - 32) / (9/5)).toFixed(1);
+        })
+        
+        fahrenheitTempButton.style.display = "none";
+        celciusTempButton.style.display = "block";
+    })
+
+    celciusTempButton.addEventListener('click', () => {
+        const selectTimelyTemp = document.querySelectorAll('.timelyWeather > p:nth-child(3)');
+        selectTimelyTemp.forEach((temp) => {
+            const roundedFahrenheitTemp = ((temp.textContent.split("°")[0] * (9/5)) + 32).toFixed(1);
+            temp.textContent = `${roundedFahrenheitTemp}°F`;
+        })
+
+        const currentCelciusTemp = document.querySelector('.temperature').textContent.split("°")[0];
+
+        const currentFahrenheitTemp = (currentCelciusTemp * (9/5)) + 32;
+        const roundedCurrentFahrenheitTemp = currentFahrenheitTemp.toFixed(1);
+        document.querySelector('.temperature').textContent = `${roundedCurrentFahrenheitTemp}°F`;   
+
+        const minTemp = document.querySelectorAll('.weatherCard > div:nth-child(3) > p:first-child');
+        const maxTemp = document.querySelectorAll('.weatherCard > div:nth-child(3) > p:nth-child(2)');
+
+        minTemp.forEach((temp) => {
+            temp.textContent = ((temp.textContent * (9/5)) + 32).toFixed(1);
+        })
+        maxTemp.forEach((temp) => {
+            temp.textContent = ((temp.textContent * (9/5)) + 32).toFixed(1);
+        })
+         
+        fahrenheitTempButton.style.display = "block";
+        celciusTempButton.style.display = "none";
+    })
+
+}
+
+changeTemp();
