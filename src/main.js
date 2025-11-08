@@ -116,16 +116,11 @@ function rainyWeather(weather){
     let todayMonth = months[parseInt(d.split("-")[1]) - 1];
     let todayDate = parseInt(d.split("-")[2]);
     let todayYear = d.split("-")[0];
-    
-    function addZero(i) {
-        if (i < 10) {i = "0" + i}
-        return i;
-    }
 
     const newDate = new Date();
 
-    const h = addZero(newDate.getHours());
-    const m = addZero(newDate.getMinutes());
+    const h = newDate.getHours();
+    const m = newDate.getMinutes();
 
     const todayTime = h + ":" + m;
 
@@ -173,6 +168,7 @@ function makeWeatherChart(weather, hour){
         
         
         if(!dayChange){
+            console.log(num)
             time.textContent = weather.days[0].hours[num].datetime.substring(0,5);
             
             if(weather.days[0].hours[num].icon == "cloudy"){
